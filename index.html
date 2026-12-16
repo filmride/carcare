@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>CARCARE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0d">
+<meta name="apple-mobile-web-app-title" content="CARCARE">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;font-family:"Kanit","Sarabun",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:radial-gradient(circle at 50% 0%,rgba(249,115,22,.22),transparent 55%),linear-gradient(#1c1c21,#09090b);color:#f4f4f5;line-height:1.6}
+  main{width:100%;max-width:440px;background:#17171a;border:1px solid #2a2a30;border-radius:24px;padding:28px 22px;box-shadow:0 18px 40px rgba(0,0,0,.55);text-align:center}
+  img.logo{width:104px;height:104px;border-radius:24px;box-shadow:0 8px 22px rgba(249,115,22,.35)}
+  h1{margin:14px 0 2px;font-size:28px;letter-spacing:.5px}
+  h1 span{color:#f97316}
+  .sub{margin:0 0 18px;color:#a1a1aa}
+  .go{display:block;min-height:52px;padding:14px 18px;border-radius:14px;background:linear-gradient(180deg,#fb923c,#f97316 55%,#ea580c);color:#111;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 8px 20px rgba(249,115,22,.35)}
+  .go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  h2{font-size:17px;margin:24px 0 8px;text-align:left}
+  ol{margin:0;padding-left:22px;text-align:left;color:#d4d4d8}
+  li{margin:6px 0}
+  b{color:#fff}
+  .tabs{display:flex;gap:8px;margin-top:18px}
+  .tabs button{flex:1;min-height:44px;border:1.5px solid #3f3f46;background:#1f1f23;color:#d4d4d8;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
+  .tabs button[aria-pressed=true]{background:rgba(249,115,22,.15);border-color:#f97316;color:#fff}
+  .tabs button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .note{font-size:14px;color:#a1a1aa;text-align:left;margin-top:16px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main id="m">
+  <img class="logo" src="icon-192.png" alt="" width="96" height="96">
+  <h1>CAR<span>CARE</span></h1>
+  <p class="sub">ดูแลรถทุกคันในบ้าน</p>
+  <a class="go" id="go" href="#">เปิดระบบ CARCARE</a>
+
+  <div class="tabs" role="group" aria-label="เลือกเครื่องของคุณ">
+    <button type="button" id="tIos" aria-pressed="true">iPhone / iPad</button>
+    <button type="button" id="tAnd" aria-pressed="false">Android</button>
+  </div>
+  <section id="ios">
+    <h2>เพิ่มไอคอนไว้ที่หน้าจอโฮม</h2>
+    <ol>
+      <li>เปิดหน้านี้ใน <b>Safari</b></li>
+      <li>แตะปุ่มแชร์ (สี่เหลี่ยมมีลูกศรชี้ขึ้น)</li>
+      <li>เลื่อนลงแล้วแตะ <b>เพิ่มไปยังหน้าจอโฮม</b></li>
+      <li>ชื่อจะเป็น “CARCARE” แตะ <b>เพิ่ม</b></li>
+    </ol>
+  </section>
+  <section id="and" hidden>
+    <h2>เพิ่มไอคอนไว้ที่หน้าจอโฮม</h2>
+    <ol>
+      <li>เปิดหน้านี้ใน <b>Chrome</b></li>
+      <li>แตะเมนู <b>⋮</b> มุมขวาบน</li>
+      <li>แตะ <b>เพิ่มไปยังหน้าจอหลัก</b> (หรือ “ติดตั้งแอป”)</li>
+      <li>แตะ <b>เพิ่ม</b></li>
+    </ol>
+  </section>
+  <p class="note">ครั้งต่อไปแตะไอคอน CARCARE ได้เลย ระบบจะเปิดให้ทันที ไม่ต้องจำลิงก์ · ถ้าแตะไอคอนแล้วขึ้นหน้านี้ซ้ำ ให้ลบไอคอนเดิมแล้วเพิ่มใหม่อีกครั้ง</p>
+</main>
+<script>
+var APP_URL = 'https:\/\/script.google.com/a/macros/phunphin.ac.th/s/AKfycbyYIxkposYZiejS55ZR1bnPoI_j-CBrAw4DqOSam5XBYPm9r5nOL13OlVa0PSQNW80l/exec';
+
+var go = document.getElementById('go');
+go.href = APP_URL;
+var params = new URLSearchParams(location.search);
+if (params.get('go') === '1' || navigator.standalone === true) {
+  location.replace(APP_URL);
+} else {
+  try { history.replaceState(null, '', location.pathname + '?go=1'); } catch (e) {}
+}
+function tab(ios) {
+  document.getElementById('ios').hidden = !ios; document.getElementById('and').hidden = ios;
+  document.getElementById('tIos').setAttribute('aria-pressed', ios); document.getElementById('tAnd').setAttribute('aria-pressed', !ios);
+}
+document.getElementById('tIos').onclick = function () { tab(true); };
+document.getElementById('tAnd').onclick = function () { tab(false); };
+if (/android/i.test(navigator.userAgent)) tab(false);
+</script>
+</body>
+</html>
